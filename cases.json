@@ -1,5 +1,25 @@
 [
   {
+    "id": 593,
+    "student_school": "大连交通大学",
+    "student_major": "机械工程",
+    "gpa": "90",
+    "language_score": "未填写",
+    "country": "英国",
+    "degree": "硕士",
+    "result": "QS前50",
+    "offers": [
+      {
+        "school": "曼彻斯特大学",
+        "major": "机械设计",
+        "rank": "QS前50"
+      }
+    ],
+    "entry_year": 2027,
+    "tier": "双非",
+    "note": ""
+  },
+  {
     "id": 592,
     "student_school": "中国海洋大学",
     "student_major": "应用数学",
@@ -1338,6 +1358,16 @@
         "school": "曼彻斯特大学",
         "major": "数字传播与技术教育",
         "rank": "QS前50"
+      },
+      {
+        "school": "香港中文大学",
+        "major": "比较与公共历史",
+        "rank": "QS前50"
+      },
+      {
+        "school": "香港城市大学",
+        "major": "汉语言与历史",
+        "rank": "QS前100"
       }
     ],
     "entry_year": 2027,
