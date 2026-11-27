@@ -1,5 +1,55 @@
 [
   {
+    "id": 592,
+    "student_school": "中国海洋大学",
+    "student_major": "应用数学",
+    "gpa": "86",
+    "language_score": "IELTS 7",
+    "country": "中国香港/英国/新加坡",
+    "degree": "硕士",
+    "result": "QS前100",
+    "offers": [
+      {
+        "school": "布里斯托大学",
+        "major": "计算机",
+        "rank": "QS前100"
+      },
+      {
+        "school": "布里斯托大学",
+        "major": "人工智能",
+        "rank": "QS前100"
+      },
+      {
+        "school": "布里斯托大学",
+        "major": "金融科技与数据科学",
+        "rank": "QS前100"
+      }
+    ],
+    "entry_year": 2027,
+    "tier": "985",
+    "note": ""
+  },
+  {
+    "id": 591,
+    "student_school": "许昌学院",
+    "student_major": "播音主持",
+    "gpa": "83",
+    "language_score": "未填写",
+    "country": "英国/澳大利亚",
+    "degree": "硕士",
+    "result": "QS前100",
+    "offers": [
+      {
+        "school": "谢菲尔德大学",
+        "major": "国际市场营销与管理",
+        "rank": "QS前100"
+      }
+    ],
+    "entry_year": 2027,
+    "tier": "双非",
+    "note": ""
+  },
+  {
     "id": 590,
     "student_school": "南京农业大学",
     "student_major": "供应链管理",
@@ -218,6 +268,11 @@
         "school": "利兹大学",
         "major": "数字人文与文化",
         "rank": "QS前100"
+      },
+      {
+        "school": "利兹大学",
+        "major": "社会文化与媒体",
+        "rank": "QS前100"
       }
     ],
     "entry_year": 2027,
@@ -232,12 +287,17 @@
     "language_score": "未填写",
     "country": "英国",
     "degree": "硕士",
-    "result": "QS前100",
+    "result": "QS前50",
     "offers": [
       {
         "school": "布里斯托大学",
         "major": "计算机",
         "rank": "QS前100"
+      },
+      {
+        "school": "曼彻斯特大学",
+        "major": "管理与信息系统",
+        "rank": "QS前50"
       }
     ],
     "entry_year": 2027,
@@ -278,6 +338,11 @@
         "school": "利兹大学",
         "major": "音乐教育",
         "rank": "QS前100"
+      },
+      {
+        "school": "布里斯托大学",
+        "major": "音乐",
+        "rank": "QS前100"
       }
     ],
     "entry_year": 2027,
@@ -317,6 +382,11 @@
       {
         "school": "昆士兰大学",
         "major": "生物信息",
+        "rank": "QS前50"
+      },
+      {
+        "school": "澳洲国立大学",
+        "major": "量化生物与生物信息",
         "rank": "QS前50"
       }
     ],
@@ -442,12 +512,32 @@
     "language_score": "未填写",
     "country": "英国",
     "degree": "硕士",
-    "result": "QS前100",
+    "result": "QS前50",
     "offers": [
       {
         "school": "利兹大学",
         "major": "数字媒体",
         "rank": "QS前100"
+      },
+      {
+        "school": "利兹大学",
+        "major": "传播与媒体",
+        "rank": "QS前100"
+      },
+      {
+        "school": "利兹大学",
+        "major": "媒体产业",
+        "rank": "QS前100"
+      },
+      {
+        "school": "谢菲尔德",
+        "major": "数字文化与传播",
+        "rank": "QS前100"
+      },
+      {
+        "school": "曼彻斯特大学",
+        "major": "数字技术与传播教育",
+        "rank": "QS前50"
       }
     ],
     "entry_year": 2027,
@@ -497,12 +587,17 @@
     "language_score": "未填写",
     "country": "英国",
     "degree": "硕士",
-    "result": "QS前100",
+    "result": "QS前50",
     "offers": [
       {
         "school": "布里斯托大学",
         "major": "对外英语教学",
         "rank": "QS前100"
+      },
+      {
+        "school": "曼彻斯特大学",
+        "major": "对外英语教学",
+        "rank": "QS前50"
       }
     ],
     "entry_year": 2027,
@@ -577,6 +672,11 @@
       {
         "school": "布里斯托大学",
         "major": "光电信息工程",
+        "rank": "QS前100"
+      },
+      {
+        "school": "伯明翰大学",
+        "major": "电子与计算机工程",
         "rank": "QS前100"
       }
     ],
@@ -668,6 +768,16 @@
         "school": "香港理工大学",
         "major": "机械工程",
         "rank": "QS前50"
+      },
+      {
+        "school": "澳大利亚国立大学",
+        "major": "计算机",
+        "rank": "QS前50"
+      },
+      {
+        "school": "谢菲尔德大学",
+        "major": "机械工程",
+        "rank": "QS前100"
       }
     ],
     "entry_year": 2027,
@@ -727,6 +837,11 @@
       {
         "school": "伯明翰大学",
         "major": "市场营销",
+        "rank": "QS前100"
+      },
+      {
+        "school": "格拉斯哥大学",
+        "major": "管理与市场",
         "rank": "QS前100"
       }
     ],
@@ -1278,6 +1393,11 @@
         "school": "谢菲尔德大学",
         "major": "生物医药工程",
         "rank": "QS前100"
+      },
+      {
+        "school": "伯明翰大学",
+        "major": "分子生物技术",
+        "rank": "QS前100"
       }
     ],
     "entry_year": 2027,
@@ -1412,6 +1532,16 @@
       {
         "school": "澳洲国立大学",
         "major": "法律",
+        "rank": "QS前50"
+      },
+      {
+        "school": "曼彻斯特大学",
+        "major": "管理与信息系统",
+        "rank": "QS前50"
+      },
+      {
+        "school": "曼彻斯特大学",
+        "major": "人力资源开发",
         "rank": "QS前50"
       }
     ],
