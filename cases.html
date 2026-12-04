@@ -491,6 +491,7 @@ ul, ol { list-style: none; }
   box-shadow: var(--shadow-primary);
 }
 .find-similar-button:hover { transform: translateY(-1px); }
+.major-filter-hint { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: var(--color-text-secondary); }
 .finder-feedback {
   min-height: 20px;
   margin-top: var(--space-3);
@@ -1304,7 +1305,6 @@ ul, ol { list-style: none; }
         <div class="filter-field">
           <label for="majorFilter">我的本科专业方向</label>
           <select class="filter-select" id="majorFilter" aria-describedby="majorFilterHint"><option value="">不限专业方向</option></select>
-          <small id="majorFilterHint" style="font-size:11px;color:var(--color-text-secondary);line-height:1.5;">按本科背景筛选 · 括号内为案例数</small>
         </div>
         <div class="filter-field">
           <label for="gpaFilter">我的均分 / GPA</label>
@@ -1319,6 +1319,7 @@ ul, ol { list-style: none; }
         </div>
         <button class="find-similar-button" id="findSimilar" type="button">查找相似案例</button>
       </div>
+      <p id="majorFilterHint" class="major-filter-hint">专业方向按本科背景筛选，括号内为案例数。</p>
       <div class="finder-feedback" id="finderFeedback" aria-live="polite">选择条件后，案例会自动更新。</div>
       <details class="advanced-filters" id="advancedFilters">
         <summary>更多筛选条件</summary>
@@ -2262,12 +2263,16 @@ document.querySelectorAll('.preset-button').forEach(button => {
 });
 
 function renderStats(items) {
-  const top10 = items.filter(c => hasRank(c, 10)).length;
-  const top50 = items.filter(c => hasRank(c, 50)).length;
+  const top50 = items.filter(item =>
+    [10, 50].some(rank => hasRank(item, rank))
+  ).length;
+  const top100 = items.filter(item =>
+    [10, 50, 100].some(rank => hasRank(item, rank))
+  ).length;
   $('statsBar').innerHTML = `
     <div class="stat-pill"><div class="stat-number">${items.length}</div><div class="stat-label">筛选后学生</div></div>
-    <div class="stat-pill"><div class="stat-number">${top10}</div><div class="stat-label">QS前10录取</div></div>
     <div class="stat-pill"><div class="stat-number">${top50}</div><div class="stat-label">QS前50录取</div></div>
+    <div class="stat-pill"><div class="stat-number">${top100}</div><div class="stat-label">QS前100录取</div></div>
   `;
 }
 
