@@ -1,5 +1,25 @@
 [
   {
+    "id": 599,
+    "student_school": "哈尔滨工程大学",
+    "student_major": "工业设计",
+    "gpa": "81",
+    "language_score": "未填写",
+    "country": "英国",
+    "degree": "硕士",
+    "result": "QS前50",
+    "offers": [
+      {
+        "school": "曼彻斯特大学",
+        "major": "发展项目管理与实施科学",
+        "rank": "QS前50"
+      }
+    ],
+    "entry_year": 2027,
+    "tier": "211",
+    "note": ""
+  },
+  {
     "id": 598,
     "student_school": "成都师范学院",
     "student_major": "汉语言文学",
