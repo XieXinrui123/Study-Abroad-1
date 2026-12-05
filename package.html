@@ -137,9 +137,9 @@ ul { list-style: none; }
 
 /* ===== Compare Table (THE CORE) ===== */
 .compare-wrap { overflow-x: auto; margin-bottom: var(--space-8); }
-.compare-table { width: 100%; min-width: 1150px; border-collapse: separate; border-spacing: 0; background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); border: 1px solid var(--color-border); }
+.compare-table { width: 100%; min-width: 1040px; table-layout: fixed; border-collapse: separate; border-spacing: 0; background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); border: 1px solid var(--color-border); }
 .compare-table th { padding: var(--space-4) var(--space-5); text-align: center; font-size: var(--text-sm); font-weight: 700; border-bottom: 2px solid var(--color-border); }
-.compare-table th:first-child { text-align: left; width: 200px; }
+.compare-table th:first-child { text-align: left; }
 .compare-table th.featured { background: var(--color-primary); color: #fff; position: relative; }
 .compare-table th.research { color: #fff; background: #10284a; }
 .compare-table th.research .plan-price { color: #f4c874; font-size: var(--text-md); line-height: 1.4; }
@@ -478,14 +478,6 @@ ul { list-style: none; }
   .free-directory { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-.table-swipe-note { display: none; }
-@media (max-width: 960px) {
-  .table-swipe-note { display: block; margin: 0 0 8px; color: #49617c; font-size: 13px; }
-}
-@media (max-width: 760px) {
-  #plans .compare-wrap { margin-inline: 0; padding-inline: 0; }
-  #plans .compare-table tr > :first-child:not([colspan]) { width: 108px !important; max-width: 108px; padding-inline: 10px; }
-}
 </style>
 <link rel="stylesheet" href="site-shell.css?v=20260915-1">
 <style>
@@ -537,6 +529,7 @@ ul { list-style: none; }
   letter-spacing: -.3px;
 }
 .package-page #free { margin-top: 26px; }
+.package-page :is(#free, #plans, #faq, #ielts-training) { scroll-margin-top: 90px; }
 #free .promo {
   padding: 26px;
   background: var(--color-surface);
@@ -564,8 +557,33 @@ ul { list-style: none; }
 .package-page .table-swipe-note { color: var(--color-primary); }
 .package-page #plans { padding: 36px 0 28px; }
 #plans .section-header { margin-bottom: 20px; }
-#plans .compare-table { border-radius: 12px; box-shadow: var(--package-card-shadow); }
-#plans .compare-table thead th:not(.featured):not(.research) { background: #f7f9fd; }
+#plans .compare-wrap { border: 1px solid var(--color-border); border-radius: 12px; box-shadow: var(--package-card-shadow); scrollbar-color: #b6cae7 #eef4fc; }
+#plans .compare-table { border: 0; border-radius: 0; box-shadow: none; }
+#plans .compare-table .service-column { width: 14%; }
+#plans .compare-table :is(th, td) { padding-inline: 12px; overflow-wrap: anywhere; }
+#plans .compare-table thead th { height: 104px; vertical-align: middle; }
+#plans .compare-table .plan-sub { font-size: 12px; opacity: 1; }
+#plans .compare-table th.research .plan-sub { color: #d5e2f4; }
+#plans .compare-table .summary-tiers { margin-top: 10px; padding-top: 8px; border-top: 1px solid #c9dcf7; font-size: 13px; color: var(--color-text); line-height: 1.8; }
+#plans .compare-table .package-summary > * { padding-top: 20px; padding-bottom: 20px; }
+#plans .compare-table .package-summary > th { font-size: 13px; }
+#plans .table-cta-row .btn { min-height: 44px; padding: 10px; border-radius: 8px; }
+#plans .table-cta-row .btn-primary { box-shadow: none; }
+#plans .table-cta-row td { vertical-align: middle; }
+.table-swipe-note { margin: 0 0 10px; font-size: 13px; color: var(--color-primary); }
+.table-swipe-note[hidden] { display: none; }
+.institution-name { display: block; color: var(--color-text-tertiary); font-size: 12px; font-weight: 400; }
+.free-directory li { padding: 8px 0; line-height: 1.6; overflow-wrap: anywhere; }
+.free-directory ul { gap: 0 22px; padding: 0 16px 12px; }
+.free-directory details[open] summary { border-bottom: 1px solid var(--color-border-light); margin-bottom: 4px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.package-page .guarantee-card, .package-page .team-card { border-radius: 12px; box-shadow: var(--package-card-shadow); }
+.package-page .ielts-trial .ielts-id { color: var(--color-primary); background: var(--color-primary-light); }
+.package-page .ielts-trial-price { color: var(--color-primary); }
+.package-page .ielts-trial-sale-label { background: var(--color-primary); }
+.package-page .qr-modal.show { overscroll-behavior: contain; }
+.package-page .qr-card { max-height: calc(100dvh - 40px); overflow-y: auto; }
+#plans .compare-table thead th:not(.featured):not(.research):not(.us-plan) { background: #f7f9fd; }
 #plans .compare-table thead .us-plan { background: #e9f1ff; color: var(--color-text); }
 #plans .compare-table thead .research { background: #193b64; }
 #plans .package-summary > * { background: #f1f6fe; border-bottom-color: #d3e2f7; }
@@ -640,6 +658,24 @@ ul { list-style: none; }
   color: var(--color-text-secondary);
 }
 .package-page :is(a, button, summary, .compare-wrap):focus-visible { outline: 2px solid #6399fb; outline-offset: 3px; }
+@media (max-width: 1130px) {
+  #plans .compare-table .service-column { width: 112px; }
+  #plans .compare-table tr > :first-child:not([colspan]) { position: sticky; left: 0; z-index: 1; background: var(--color-surface); box-shadow: 1px 0 0 var(--color-border); }
+  #plans .compare-table .package-summary > th:first-child { background: #f1f6fe; }
+}
+@media (max-width: 768px) {
+  #plans .compare-wrap { margin-inline: 0; padding-inline: 0; }
+  .package-page .ielts-trial { grid-template-columns: minmax(0, 1fr) auto; }
+  .package-page .ielts-trial-icon { display: none; }
+  .package-page .ielts-trial-copy { grid-column: 1 / -1; }
+  .package-page .ielts-trial-meta { grid-column: 1 / -1; }
+  .package-page .ielts-trial-price-wrap { grid-column: 1; white-space: normal; flex-wrap: wrap; }
+  .package-page .ielts-trial-btn { grid-column: 2; min-height: 44px; padding-inline: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .package-page .fade-in { opacity: 1; transform: none; transition: none; }
+}
 @media (max-width: 768px) {
   .package-page .page-title { padding: 96px 0 26px; }
   .package-page .page-title h1 { font-size: 31px; }
@@ -691,11 +727,11 @@ ul { list-style: none; }
     <div class="free-directory">
       <h3>部分院校举例</h3>
       <details name="free-country"><summary>英国</summary><ul><li>爱丁堡大学</li><li>伦敦国王学院</li><li>曼彻斯特大学</li><li>布里斯托大学</li><li>华威大学</li><li>伯明翰大学</li><li>利兹大学</li><li>格拉斯哥大学</li><li>谢菲尔德大学</li><li>杜伦大学</li><li>诺丁汉大学</li><li>伦敦玛丽女王大学</li><li>南安普顿大学</li><li>圣安德鲁斯大学</li><li>巴斯大学</li><li>埃克塞特大学</li><li>利物浦大学</li><li>纽卡斯尔大学</li><li>约克大学</li><li>兰卡斯特大学</li><li>贝尔法斯特女王大学</li><li>卡迪夫大学</li><li>雷丁大学</li></ul></details>
-      <details name="free-country"><summary>澳洲</summary><ul><li>墨尔本大学</li><li>新南威尔士大学</li><li>悉尼大学</li><li>澳大利亚国立大学</li><li>莫纳什大学</li><li>昆士兰大学</li><li>西澳大学</li><li>阿德莱德大学（Adelaide University）</li><li>悉尼科技大学（UTS）</li></ul></details>
+      <details name="free-country"><summary>澳洲</summary><ul><li>墨尔本大学</li><li>新南威尔士大学</li><li>悉尼大学</li><li>澳大利亚国立大学</li><li>莫纳什大学</li><li>昆士兰大学</li><li>西澳大学</li><li>阿德莱德大学<small class="institution-name">Adelaide University</small></li><li>悉尼科技大学<small class="institution-name">UTS</small></li></ul></details>
       <details name="free-country"><summary>新西兰</summary><ul><li>奥克兰大学</li><li>奥塔哥大学</li><li>惠灵顿维多利亚大学</li><li>坎特伯雷大学</li><li>怀卡托大学</li><li>梅西大学</li><li>林肯大学</li><li>奥克兰理工大学</li></ul></details>
-      <details name="free-country"><summary>爱尔兰</summary><ul><li>都柏林圣三一学院</li><li>都柏林大学（UCD）</li><li>科克大学</li><li>戈尔韦大学</li><li>都柏林城市大学</li><li>利默里克大学</li><li>梅努斯大学</li></ul></details>
+      <details name="free-country"><summary>爱尔兰</summary><ul><li>都柏林圣三一学院</li><li>都柏林大学<small class="institution-name">UCD</small></li><li>科克大学</li><li>戈尔韦大学</li><li>都柏林城市大学</li><li>利默里克大学</li><li>梅努斯大学</li></ul></details>
       <details name="free-country"><summary>中国香港</summary><ul><li>岭南大学</li></ul></details>
-      <details name="free-country"><summary>马来西亚</summary><ul><li>蒙纳士大学马来西亚校区（Monash University Malaysia）</li><li>诺丁汉大学马来西亚校区（University of Nottingham Malaysia）</li><li>马来西亚理科大学（USM）</li><li>马来西亚国立大学（UKM）</li><li>马来西亚博特拉大学（UPM）</li><li>马来西亚理工大学（UTM）</li><li>思特雅大学（UCSI University）</li><li>双威大学（Sunway University）</li><li>英迪国际大学（INTI International University）</li><li>马来西亚世纪大学（SEGi University）</li><li>泰莱大学与泰莱学院（Taylor’s University and Taylor’s College）</li><li>双威国际学校（Sunway International School）</li><li>双威学院（Sunway College）</li><li>南安普顿大学马来西亚校区（University of Southampton Malaysia）</li></ul></details>
+      <details name="free-country"><summary>马来西亚</summary><ul><li>蒙纳士大学马来西亚校区<small class="institution-name">Monash University Malaysia</small></li><li>诺丁汉大学马来西亚校区<small class="institution-name">University of Nottingham Malaysia</small></li><li>马来西亚理科大学<small class="institution-name">USM</small></li><li>马来西亚国立大学<small class="institution-name">UKM</small></li><li>马来西亚博特拉大学<small class="institution-name">UPM</small></li><li>马来西亚理工大学<small class="institution-name">UTM</small></li><li>思特雅大学<small class="institution-name">UCSI University</small></li><li>双威大学<small class="institution-name">Sunway University</small></li><li>英迪国际大学<small class="institution-name">INTI International University</small></li><li>马来西亚世纪大学<small class="institution-name">SEGi University</small></li><li>泰莱大学与泰莱学院<small class="institution-name">Taylor’s University and Taylor’s College</small></li><li>双威国际学校<small class="institution-name">Sunway International School</small></li><li>双威学院<small class="institution-name">Sunway College</small></li><li>南安普顿大学马来西亚校区<small class="institution-name">University of Southampton Malaysia</small></li></ul></details>
       <p>还有更多院校可咨询。免费递交资格以当期合作院校及专业为准。<a href="https://www.topuniversities.com/world-university-rankings">查看 QS 2027 排名</a></p>
     </div>
   </div>
@@ -709,27 +745,29 @@ ul { list-style: none; }
       <p class="section-desc">比较套餐包含的内容、申请范围和费用。</p>
     </div>
 
-    <p class="table-swipe-note">左右滑动查看全部方案</p>
+    <p class="table-swipe-note" id="tableSwipeNote" hidden>左右滑动查看全部方案，左侧服务项目固定显示。</p>
     <div class="compare-wrap fade-in" tabindex="0" role="region" aria-label="申请套餐对比">
       <table class="compare-table">
+        <caption class="visually-hidden">申请服务套餐价格、包含内容与保障对比</caption>
+        <colgroup><col class="service-column"><col span="5"></colgroup>
         <thead>
           <tr>
-            <th style="width:160px;">服务项目</th>
-            <th style="width:210px;">
+            <th scope="col">服务项目</th>
+            <th scope="col">
               <div class="plan-title">DIY 服务</div>
               <div class="plan-sub">材料润色 + 答疑</div>
             </th>
-            <th style="width:210px;">
+            <th scope="col">
               <div class="plan-title">半 DIY 服务</div>
               <div class="plan-sub">代写 + 策略指导</div>
             </th>
-            <th class="featured" style="width:210px;">
+            <th class="featured" scope="col">
               <div class="badge">&#9733; 推荐</div>
               <div class="plan-title">英联邦全包</div>
               <div class="plan-sub">全程代办 + 签证</div>
             </th>
-            <th class="us-plan" style="width:210px;"><div class="plan-title">美国全包</div><div class="plan-sub">全程代办 + 签证</div></th>
-            <th id="research-plan" class="research" style="width:220px;">
+            <th class="us-plan" scope="col"><div class="plan-title">美国全包</div><div class="plan-sub">全程代办 + 签证</div></th>
+            <th id="research-plan" class="research" scope="col">
               <div class="plan-title">博士 / 研究型硕士</div>
               <div class="plan-sub">研究计划 + 导师匹配 + 套磁</div>
             </th>
@@ -737,37 +775,34 @@ ul { list-style: none; }
         </thead>
         <tbody>
           <tr class="package-summary">
-            <th scope="row">套餐价格与包含内容</th>
+            <th scope="row">套餐价格<br>申请范围</th>
             <td><strong class="summary-price">按需组合</strong><span class="summary-scope">文书润色 ¥500 起</span><span>按所选服务单项计费</span></td>
             <td><strong class="summary-price">¥3,999 <small>/ 套</small></strong><span class="summary-scope">含 1 所学校网申</span><span>简历、文书、2 封推荐信</span></td>
-            <td><strong class="summary-price">¥10,000 <small>起</small></strong><span class="summary-scope">英港新 8 个项目</span><span>起步方案覆盖范围</span></td>
+            <td><strong class="summary-price">¥10,000 <small>起</small></strong><span class="summary-scope">英港新 8 个项目</span><span class="summary-tiers">15 个项目 ¥15,000<br>英联邦不限项目 ¥20,000</span></td>
             <td><strong class="summary-price">¥20,000 <small>起</small></strong><span class="summary-scope">含 8 个申请项目</span><span>全包申请服务</span></td>
-            <td><strong class="summary-price">定制辅导</strong><span>按研究方向与辅导深度定制</span></td>
+            <td><strong class="summary-price">定制辅导</strong><span>按研究方向<br>与辅导深度定制</span></td>
           </tr>
           <!-- 材料撰写 -->
-          <tr><td style="font-weight:700;color:var(--color-text);">&#128221; 简历</td><td><span style="color:var(--color-text-tertiary);">润色</span> <span class="price-cell">&yen;500/篇</span></td><td><span style="color:var(--color-primary);font-weight:600;">代写</span> <span class="price-cell">&yen;1,000/篇</span></td><td><span class="check">&#10003;</span> <span style="font-size:11px;color:var(--color-success);font-weight:600;">代写（含）</span></td><td><span class="check">&#10003;</span> <span style="font-size:11px;color:var(--color-success);font-weight:600;">代写（含）</span></td><td class="research-cell"><span class="research-check">&#10003;</span> 学术简历优化</td></tr>
-          <tr><td style="font-weight:700;color:var(--color-text);">&#128221; 文书</td><td><span style="color:var(--color-text-tertiary);">润色</span> <span class="price-cell">&yen;1,000/篇</span></td><td><span style="color:var(--color-primary);font-weight:600;">代写</span> <span class="price-cell">&yen;2,000/篇</span></td><td><span class="check">&#10003;</span> <span style="font-size:11px;color:var(--color-success);font-weight:600;">代写（含）</span></td><td><span class="check">&#10003;</span> <span style="font-size:11px;color:var(--color-success);font-weight:600;">代写（含）</span></td><td class="research-cell"><span class="research-check">&#10003;</span> 研究计划辅导</td></tr>
-          <tr><td style="font-weight:700;color:var(--color-text);">&#128221; 推荐信</td><td><span style="color:var(--color-text-tertiary);">润色</span> <span class="price-cell">&yen;400/篇</span></td><td><span style="color:var(--color-primary);font-weight:600;">代写</span> <span class="price-cell">&yen;800/篇</span></td><td><span class="check">&#10003;</span> <span style="font-size:11px;color:var(--color-success);font-weight:600;">代写（含）</span></td><td><span class="check">&#10003;</span> <span style="font-size:11px;color:var(--color-success);font-weight:600;">代写（含）</span></td><td class="research-cell"><span class="research-check">&#10003;</span> 学术推荐信辅导</td></tr>
+          <tr><td style="font-weight:700;color:var(--color-text);">&#128221; 简历</td><td><span style="color:var(--color-text-tertiary);">润色</span> <span class="price-cell">&yen;500/篇</span></td><td><span style="color:var(--color-primary);font-weight:600;">代写</span> <span class="price-cell">&yen;1,000/篇</span></td><td><span class="check">&#10003;</span> <span style="font-size:12px;color:var(--color-success);font-weight:600;">代写（含）</span></td><td><span class="check">&#10003;</span> <span style="font-size:12px;color:var(--color-success);font-weight:600;">代写（含）</span></td><td class="research-cell"><span class="research-check">&#10003;</span> 学术简历优化</td></tr>
+          <tr><td style="font-weight:700;color:var(--color-text);">&#128221; 文书</td><td><span style="color:var(--color-text-tertiary);">润色</span> <span class="price-cell">&yen;1,000/篇</span></td><td><span style="color:var(--color-primary);font-weight:600;">代写</span> <span class="price-cell">&yen;2,000/篇</span></td><td><span class="check">&#10003;</span> <span style="font-size:12px;color:var(--color-success);font-weight:600;">代写（含）</span></td><td><span class="check">&#10003;</span> <span style="font-size:12px;color:var(--color-success);font-weight:600;">代写（含）</span></td><td class="research-cell"><span class="research-check">&#10003;</span> 研究计划辅导</td></tr>
+          <tr><td style="font-weight:700;color:var(--color-text);">&#128221; 推荐信</td><td><span style="color:var(--color-text-tertiary);">润色</span> <span class="price-cell">&yen;400/篇</span></td><td><span style="color:var(--color-primary);font-weight:600;">代写</span> <span class="price-cell">&yen;800/篇</span></td><td><span class="check">&#10003;</span> <span style="font-size:12px;color:var(--color-success);font-weight:600;">代写（含）</span></td><td><span class="check">&#10003;</span> <span style="font-size:12px;color:var(--color-success);font-weight:600;">代写（含）</span></td><td class="research-cell"><span class="research-check">&#10003;</span> 学术推荐信辅导</td></tr>
 
           <!-- 申请服务 -->
-          <tr><td style="font-weight:700;color:var(--color-text);">&#128187; 网申</td><td class="price-cell">&yen;100/所</td><td class="price-cell">&yen;100/项目</td><td><span class="check">&#10003;</span> <span style="font-size:11px;color:var(--color-success);font-weight:600;">全程代办</span></td><td><span class="check">&#10003;</span> <span style="font-size:11px;color:var(--color-success);font-weight:600;">全程代办</span></td><td class="research-cell"><span class="research-check">&#10003;</span> 申请全程指导</td></tr>
-          <tr><td style="font-weight:700;color:var(--color-text);">&#127942; 选校策略</td><td class="cross">&mdash;</td><td class="half">专属定制</td><td><span class="check">&#10003;</span> <span style="font-size:11px;color:var(--color-success);font-weight:600;">专属定制</span></td><td><span class="check">&#10003;</span> <span style="font-size:11px;color:var(--color-success);font-weight:600;">专属定制</span></td><td class="research-cell"><span class="research-check">&#10003;</span> 导师与项目匹配</td></tr>
-          <tr><td style="font-weight:700;color:var(--color-text);">&#127758; 签证办理</td><td class="cross">&mdash;</td><td class="cross">&mdash;</td><td><span class="check">&#10003;</span> <span style="font-size:11px;color:var(--color-success);font-weight:600;">专业指导</span></td><td><span class="check">&#10003;</span> <span style="font-size:11px;color:var(--color-success);font-weight:600;">专业指导</span></td><td class="research-cell">按方案配置</td></tr>
+          <tr><td style="font-weight:700;color:var(--color-text);">&#128187; 网申</td><td class="price-cell">&yen;100/所</td><td class="price-cell">&yen;100/项目</td><td><span class="check">&#10003;</span> <span style="font-size:12px;color:var(--color-success);font-weight:600;">全程代办</span></td><td><span class="check">&#10003;</span> <span style="font-size:12px;color:var(--color-success);font-weight:600;">全程代办</span></td><td class="research-cell"><span class="research-check">&#10003;</span> 申请全程指导</td></tr>
+          <tr><td style="font-weight:700;color:var(--color-text);">&#127942; 选校策略</td><td class="cross">&mdash;</td><td class="half">专属定制</td><td><span class="check">&#10003;</span> <span style="font-size:12px;color:var(--color-success);font-weight:600;">专属定制</span></td><td><span class="check">&#10003;</span> <span style="font-size:12px;color:var(--color-success);font-weight:600;">专属定制</span></td><td class="research-cell"><span class="research-check">&#10003;</span> 导师与项目匹配</td></tr>
+          <tr><td style="font-weight:700;color:var(--color-text);">&#127758; 签证办理</td><td class="cross">&mdash;</td><td class="cross">&mdash;</td><td><span class="check">&#10003;</span> <span style="font-size:12px;color:var(--color-success);font-weight:600;">专业指导</span></td><td><span class="check">&#10003;</span> <span style="font-size:12px;color:var(--color-success);font-weight:600;">专业指导</span></td><td class="research-cell">按方案配置</td></tr>
 
           <!-- 增值服务 -->
-          <tr><td style="font-weight:700;color:var(--color-text);">&#128172; DIY 答疑</td><td class="price-cell">&yen;1,888/年</td><td class="cross">&mdash;</td><td><span class="check">&#10003;</span> <span style="font-size:11px;color:var(--color-success);">含顾问跟进</span></td><td><span class="check">&#10003;</span> <span style="font-size:11px;color:var(--color-success);">含顾问跟进</span></td><td class="research-cell">全程研究顾问跟进</td></tr>
-          <tr><td style="font-weight:700;color:var(--color-text);">&#127462;&#127482; 澳洲/新西兰</td><td class="cross">&mdash;</td><td class="cross">&mdash;</td><td class="price-cell">&yen;免费递交 <span style="font-size:11px;color:var(--color-text-tertiary);"></span></td><td class="cross">&mdash;</td><td class="cross">&mdash;</td></tr>
-          <tr><td style="font-weight:700;color:var(--color-text);">&#128256; 超大混申</td><td class="cross">&mdash;</td><td class="cross">&mdash;</td><td class="price-cell">&yen;15,000 <span style="font-size:11px;color:var(--color-text-tertiary);">15个项目</span></td><td class="cross">&mdash;</td><td class="cross">&mdash;</td></tr>
-          <tr><td style="font-weight:700;color:var(--color-text);">&#128256; 超级大混申</td><td class="cross">&mdash;</td><td class="cross">&mdash;</td><td class="price-cell">&yen;20,000 <span style="font-size:11px;color:var(--color-text-tertiary);">英联邦不限项目</span></td><td class="cross">&mdash;</td><td class="cross">&mdash;</td></tr>
+          <tr><td style="font-weight:700;color:var(--color-text);">&#128172; DIY 答疑</td><td class="price-cell">&yen;1,888/年</td><td class="cross">&mdash;</td><td><span class="check">&#10003;</span> <span style="font-size:12px;color:var(--color-success);">含顾问跟进</span></td><td><span class="check">&#10003;</span> <span style="font-size:12px;color:var(--color-success);">含顾问跟进</span></td><td class="research-cell">全程研究顾问跟进</td></tr>
 
           <!-- 服务保障 -->
-          <tr><td style="font-weight:700;color:var(--color-text);">&#128176; 退款保障</td><td class="cross">&mdash;</td><td class="cross">&mdash;</td><td><span class="check">&#10003;</span> <span style="font-size:11px;color:var(--color-success);font-weight:600;">0 Offer 全额退</span></td><td class="half">咨询确认</td><td class="research-cell">以定制协议为准</td></tr>
-          <tr><td style="font-weight:700;color:var(--color-text);">&#128275; 账号透明</td><td class="half">自主控制</td><td class="half">自主控制</td><td><span class="check">&#10003;</span> <span style="font-size:11px;color:var(--color-success);">全程可见</span></td><td><span class="check">&#10003;</span> <span style="font-size:11px;color:var(--color-success);">全程可见</span></td><td class="research-cell"><span class="research-check">&#10003;</span> 全程可见</td></tr>
+          <tr><td style="font-weight:700;color:var(--color-text);">&#128176; 退款保障</td><td class="cross">&mdash;</td><td class="cross">&mdash;</td><td><span class="check">&#10003;</span> <span style="font-size:12px;color:var(--color-success);font-weight:600;">0 Offer 全额退</span></td><td class="half">咨询确认</td><td class="research-cell">以定制协议为准</td></tr>
+          <tr><td style="font-weight:700;color:var(--color-text);">&#128275; 账号透明</td><td class="half">自主控制</td><td class="half">自主控制</td><td><span class="check">&#10003;</span> <span style="font-size:12px;color:var(--color-success);">全程可见</span></td><td><span class="check">&#10003;</span> <span style="font-size:12px;color:var(--color-success);">全程可见</span></td><td class="research-cell"><span class="research-check">&#10003;</span> 全程可见</td></tr>
 
           <!-- 全包签约赠礼 -->
           <tr class="gift-heading">
             <td colspan="6">
-              <div class="gift-heading-inner"><span class="gift-heading-badge">限时赠礼</span><strong>全包服务专属权益</strong><small>签约英联邦全包套餐即可享受</small></div>
+              <div class="gift-heading-inner"><span class="gift-heading-badge">限时赠礼</span><strong>英联邦全包专属权益</strong><small>签约英联邦全包套餐即可享受</small></div>
             </td>
           </tr>
           <tr class="gift-row">
@@ -786,14 +821,14 @@ ul { list-style: none; }
           </tr>
 
           <!-- 适合人群 -->
-          <tr><td style="font-weight:700;color:var(--color-text);">&#128100; 适合人群</td><td style="font-size:var(--text-xs);color:var(--color-text-secondary);line-height:1.6;">时间充足<br>英语能力强<br>有申请经验</td><td style="font-size:var(--text-xs);color:var(--color-text-secondary);line-height:1.6;">想节省时间<br>保留部分自主<br>需专业把关</td><td style="font-size:var(--text-xs);color:var(--color-text-secondary);line-height:1.6;">专注 GPA/实习<br>全程省心<br>追求高录取率</td><td>申请美国院校<br>需要全程申请支持</td><td style="font-size:var(--text-xs);color:var(--color-text-secondary);line-height:1.6;">申请博士 / 研究型硕士<br>需要研究规划<br>导师匹配与套磁支持</td></tr>
+          <tr><td style="font-weight:700;color:var(--color-text);">&#128100; 适合人群</td><td style="font-size:var(--text-xs);color:var(--color-text-secondary);line-height:1.6;">时间充足<br>英语能力强<br>有申请经验</td><td style="font-size:var(--text-xs);color:var(--color-text-secondary);line-height:1.6;">想节省时间<br>保留部分自主<br>需专业把关</td><td style="font-size:var(--text-xs);color:var(--color-text-secondary);line-height:1.6;">专注 GPA/实习<br>顾问全程跟进<br>材料与进度有把关</td><td>申请美国院校<br>需要全程申请支持</td><td style="font-size:var(--text-xs);color:var(--color-text-secondary);line-height:1.6;">申请博士 / 研究型硕士<br>需要研究规划<br>导师匹配与套磁支持</td></tr>
 
           <!-- CTA -->
           <tr class="table-cta-row">
             <td></td>
             <td><button class="btn btn-outline" onclick="openQr()">咨询 DIY</button></td>
             <td><button class="btn btn-outline" onclick="openQr()">咨询半 DIY</button></td>
-            <td><button class="btn btn-primary" onclick="openQr()">咨询全包</button></td>
+            <td><button class="btn btn-primary" onclick="openQr()">咨询英联邦全包</button></td>
             <td><button class="btn btn-outline" onclick="openQr()">咨询美国全包</button></td>
             <td><button class="btn btn-outline" onclick="openQr()">咨询研究申请</button></td>
           </tr>
@@ -807,7 +842,7 @@ ul { list-style: none; }
 <div class="container">
   <div class="stats-bar fade-in">
     <div class="stat-card"><div class="stat-value">500+</div><div class="stat-label">累计服务学生</div></div>
-    <div class="stat-card"><div class="stat-value green">全包</div><div class="stat-label">无录取退款保障</div></div>
+    <div class="stat-card"><div class="stat-value green">英联邦</div><div class="stat-label">全包无录取退款保障</div></div>
     <div class="stat-card"><div class="stat-value accent">0 元</div><div class="stat-label">合作院校中介费</div></div>
     <div class="stat-card"><div class="stat-value">60+</div><div class="stat-label">硕博导师团队</div></div>
   </div>
@@ -939,7 +974,7 @@ ul { list-style: none; }
 
     <div class="ielts-trial fade-in">
       <span class="ielts-trial-icon" aria-hidden="true">试</span>
-      <div class="ielts-trial-copy"><h3>雅思试听课</h3><span class="ielts-id">P08</span><p>先体验授课方式，再选择适合自己的单科或组合套餐。</p></div>
+      <div class="ielts-trial-copy"><h3>雅思试听课</h3><p>先体验授课方式，再选择适合自己的单科或组合套餐。</p></div>
       <span class="ielts-trial-meta">0.5h / 次</span>
       <div class="ielts-trial-price-wrap" aria-label="试听课原价199元每次，活动价99元每次">
         <span class="ielts-trial-sale-label">活动价</span>
@@ -976,7 +1011,7 @@ ul { list-style: none; }
     <div class="section-header fade-in" style="text-align:center;">
       <div class="section-kicker">Guarantee</div>
       <h2 class="section-title">服务保障</h2>
-      <p class="section-desc" style="margin:0 auto;">四大核心承诺，零风险申请。</p>
+      <p class="section-desc" style="margin:0 auto;">了解材料修改、申请透明度与服务保障。</p>
     </div>
     <div class="guarantee-grid">
       <div class="guarantee-card fade-in">
@@ -986,8 +1021,8 @@ ul { list-style: none; }
       </div>
       <div class="guarantee-card fade-in">
         <div class="guarantee-icon" style="background:var(--color-danger-light);">&#128176;</div>
-        <h4>0 Offer 全额退款</h4>
-        <p>全包服务最终未获任何录取，按签约服务协议约定退还服务费</p>
+        <h4>英联邦全包退款保障</h4>
+        <p>英联邦全包服务最终未获录取时，按签约协议约定退还服务费</p>
       </div>
       <div class="guarantee-card fade-in">
         <div class="guarantee-icon" style="background:var(--color-success-light);">&#128275;</div>
@@ -997,7 +1032,7 @@ ul { list-style: none; }
       <div class="guarantee-card fade-in">
         <div class="guarantee-icon" style="background:var(--color-accent-light);">&#128172;</div>
         <h4>7 &times; 16 小时响应</h4>
-        <p>专业顾问早 8 点至晚 24 点全天候响应</p>
+        <p>每周 7 天、每天 16 小时顾问响应</p>
       </div>
     </div>
   </div>
@@ -1019,8 +1054,8 @@ ul { list-style: none; }
       </div>
       <div class="team-card fade-in">
         <div class="num" style="color:var(--color-success);">0 Offer</div>
-        <h4>全包退款保障</h4>
-        <p>全包服务最终未获得任何录取时，按服务协议约定退还服务费</p>
+        <h4>英联邦全包退款保障</h4>
+        <p>英联邦全包服务最终未获录取时，按服务协议约定退还服务费</p>
       </div>
       <div class="team-card fade-in">
         <div class="num" style="color:var(--color-accent);">60+</div>
@@ -1093,12 +1128,12 @@ ul { list-style: none; }
   </div>
 </footer>
 
-<button class="to-top" id="toTop">&#8593;</button>
+<button class="to-top" id="toTop" aria-label="返回顶部">&#8593;</button>
 
-<div class="qr-modal" id="qrModal">
+<div class="qr-modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
   <div class="qr-card">
-    <button class="qr-close" onclick="closeQr()">&times;</button>
-    <h3 style="font-size:var(--text-lg);font-weight:700;color:var(--color-text);">添加微信咨询</h3>
+    <button class="qr-close" aria-label="关闭咨询窗口" onclick="closeQr()">&times;</button>
+    <h3 id="qrTitle" style="font-size:var(--text-lg);font-weight:700;color:var(--color-text);">添加微信咨询</h3>
     <img class="wechat-qr-image" src="assets/wechat-qr.jpg?v=20260915-1" alt="微信二维码">
 
     <p class="qr-wxid">xxr13365810586</p>
@@ -1108,16 +1143,16 @@ ul { list-style: none; }
 
 <script>
 const faqData = [
-  ["免费递交的合作院校有哪些？", "页面顶部可按国家展开查看选校清单。请联系顾问确认目标院校及专业是否在当期免费递交范围内。"],
+  ["免费递交的合作院校有哪些？", "页面顶部可按国家或地区展开查看部分院校清单。请联系顾问确认目标院校及专业是否在当期免费递交范围内。"],
   ["免费递交有什么限制吗？", "DIY、半 DIY 和全包客户均可咨询免费递交服务。适用范围以当期合作院校及专业为准。"],
   ["如何选择服务模式？", "时间充足、英语能力强、有自主申请经验选 DIY；希望节省材料准备时间但想参与申请过程选半 DIY；想把时间留给 GPA、实习、科研建议选全包。不确定可以微信咨询。"],
-  ["全包服务的退款政策是什么？", "如果全包服务最终没有收到任何录取通知，将按双方签订的服务协议约定退还服务费；具体适用条件以签约条款为准。"],
+  ["全包服务的退款政策是什么？", "英联邦全包服务最终未获录取时，按签约服务协议约定退还服务费。美国全包和研究型申请的退款安排请咨询确认。"],
   ["文书可以修改几次？", "全包和半 DIY 服务中文书支持无限次修改，直至你完全满意为止。我们认为文书是申请的核心，不会因为修改次数额外收费。"],
   ["申请账号是否透明？", "完全透明。全程使用你本人的邮箱和网申账号注册，所有邮件和进度通知都会同步到你的邮箱。你拥有申请账号的完全所有权。"],
   ["可以同时申请多个国家吗？", "可以。英联邦全包 ¥20,000，不限申请项目；美国全包 ¥20,000 起，起步方案包含 8 个项目。合作院校还可叠加免费递交，混申性价比极高。"],
   ["香港本地实习内推适合哪些人？", "适合计划赴港升学、正在香港就读，或希望积累香港职场经历的学生。我们会先评估专业背景、已有经历、到岗时间和目标方向，再根据企业当期开放岗位进行匹配；内推不等同于录用。"],
   ["博士或研究型硕士申请如何收费？", "研究型申请会根据目标地区、研究方向、申请项目数量，以及研究计划、导师匹配和套磁辅导的深度定制方案，因此需要先完成背景与研究方向评估后报价。"],
-  ["服务响应时间是怎样的？", "我们承诺 7&times;16 小时顾问响应（早 7 点至晚 23 点），确保申请过程中的任何问题都能及时解决。"]
+  ["服务响应时间是怎样的？", "我们提供每周 7 天、每天 16 小时顾问响应，申请中的问题可随时留言，顾问会在服务时间内跟进。"]
 ];
 
 function init() {
@@ -1134,13 +1169,48 @@ function init() {
   }, { threshold: 0.1 });
   document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
+  const broadcast = document.querySelector('main > .site-admission-broadcast');
+  const stats = document.querySelector('.stats-bar').closest('.container');
+  if (broadcast) stats.insertAdjacentElement('afterend', broadcast);
+
+  const compare = document.querySelector('.compare-wrap');
+  const swipeNote = document.getElementById('tableSwipeNote');
+  const updateTableHint = () => {
+    swipeNote.hidden = compare.scrollWidth <= compare.clientWidth + 1;
+  };
+  updateTableHint();
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(updateTableHint).observe(compare);
+  } else {
+    window.addEventListener('resize', updateTableHint);
+  }
+
   const toTop = document.getElementById('toTop');
   window.addEventListener('scroll', () => toTop.classList.toggle('show', window.scrollY > 500));
   toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 }
 
-function openQr() { document.getElementById('qrModal').classList.add('show'); }
-function closeQr() { document.getElementById('qrModal').classList.remove('show'); }
+let qrTrigger;
+function openQr() {
+  const modal = document.getElementById('qrModal');
+  if (modal.classList.contains('show')) return;
+  qrTrigger = document.activeElement;
+  modal.classList.add('show');
+  document.body.style.overflow = 'hidden';
+  modal.querySelector('.qr-close').focus();
+}
+function closeQr() {
+  document.getElementById('qrModal').classList.remove('show');
+  document.body.style.overflow = '';
+  qrTrigger?.focus();
+}
+document.getElementById('qrModal').addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeQr();
+  if (event.key === 'Tab') {
+    event.preventDefault();
+    document.querySelector('.qr-close').focus();
+  }
+});
 document.getElementById('qrModal').addEventListener('click', e => { if (e.target === document.getElementById('qrModal')) closeQr(); });
 
 document.addEventListener('DOMContentLoaded', init);
