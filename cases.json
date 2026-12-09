@@ -1,5 +1,50 @@
 [
   {
+    "id": 601,
+    "student_school": "宁波诺丁汉大学",
+    "student_major": "经济",
+    "gpa": "58",
+    "language_score": "未填写",
+    "country": "英国",
+    "degree": "硕士",
+    "result": "QS前50",
+    "offers": [
+      {
+        "school": "克兰菲尔德大学-KCL",
+        "major": "供应链管理",
+        "rank": "QS前50"
+      }
+    ],
+    "entry_year": 2027,
+    "tier": "海外本科",
+    "note": ""
+  },
+  {
+    "id": 600,
+    "student_school": "河北工程技术学院",
+    "student_major": "财务管理",
+    "gpa": "82",
+    "language_score": "未填写",
+    "country": "英国/澳大利亚",
+    "degree": "硕士",
+    "result": "QS前100",
+    "offers": [
+      {
+        "school": "谢菲尔德大学",
+        "major": "商业分析",
+        "rank": "QS前100"
+      },
+      {
+        "school": "诺丁汉大学",
+        "major": "商业分析",
+        "rank": "QS前100"
+      }
+    ],
+    "entry_year": 2027,
+    "tier": "双非",
+    "note": ""
+  },
+  {
     "id": 599,
     "student_school": "哈尔滨工程大学",
     "student_major": "工业设计",
@@ -242,12 +287,12 @@
     "language_score": "未填写",
     "country": "英国",
     "degree": "硕士",
-    "result": "海外名校",
+    "result": "QS前50",
     "offers": [
       {
-        "school": "克兰菲尔德大学",
+        "school": "克兰菲尔德大学-KCL",
         "major": "供应链管理",
-        "rank": "海外名校"
+        "rank": "QS前50"
       }
     ],
     "entry_year": 2027,
@@ -262,12 +307,12 @@
     "language_score": "未填写",
     "country": "英国",
     "degree": "硕士",
-    "result": "QS前100",
+    "result": "QS前50",
     "offers": [
       {
-        "school": "克兰菲尔德大学",
+        "school": "克兰菲尔德大学-KCL",
         "major": "市场营销",
-        "rank": "海外名校"
+        "rank": "QS前50"
       },
       {
         "school": "布里斯托大学",
@@ -387,12 +432,12 @@
     "language_score": "未填写",
     "country": "英国",
     "degree": "硕士",
-    "result": "QS前100",
+    "result": "QS前50",
     "offers": [
       {
-        "school": "克兰菲尔德大学",
+        "school": "克兰菲尔德大学-KCL",
         "major": "市场营销",
-        "rank": "待更新"
+        "rank": "QS前50"
       },
       {
         "school": "谢菲尔德大学",
@@ -657,7 +702,7 @@
     "language_score": "未填写",
     "country": "英国",
     "degree": "硕士",
-    "result": "QS前100",
+    "result": "QS前50",
     "offers": [
       {
         "school": "布里斯托大学",
@@ -670,9 +715,9 @@
         "rank": "QS前100"
       },
       {
-        "school": "克兰菲尔德大学",
+        "school": "克兰菲尔德大学-KCL",
         "major": "市场营销",
-        "rank": "海外名校"
+        "rank": "QS前50"
       }
     ],
     "entry_year": 2027,
