@@ -1,5 +1,25 @@
 [
   {
+    "id": 602,
+    "student_school": "华中科技大学",
+    "student_major": "环境设计",
+    "gpa": "89",
+    "language_score": "未填写",
+    "country": "英国",
+    "degree": "硕士",
+    "result": "QS前50",
+    "offers": [
+      {
+        "school": "曼彻斯特大学",
+        "major": "法学硕士",
+        "rank": "QS前50"
+      }
+    ],
+    "entry_year": 2027,
+    "tier": "985",
+    "note": ""
+  },
+  {
     "id": 601,
     "student_school": "宁波诺丁汉大学",
     "student_major": "经济",
@@ -338,6 +358,11 @@
         "school": "利兹大学",
         "major": "机械工程",
         "rank": "QS前100"
+      },
+      {
+        "school": "格拉斯哥大学",
+        "major": "机械工程",
+        "rank": "QS前100"
       }
     ],
     "entry_year": 2027,
@@ -458,6 +483,11 @@
         "school": "格拉斯哥大学",
         "major": "供应链管理",
         "rank": "QS前100"
+      },
+      {
+        "school": "克兰菲尔德大学-KCL",
+        "major": "物流与供应链管理",
+        "rank": "QS前50"
       }
     ],
     "entry_year": 2027,
@@ -1997,6 +2027,11 @@
       {
         "school": "伯明翰大学",
         "major": "通信工程",
+        "rank": "QS前100"
+      },
+      {
+        "school": "伯明翰大学",
+        "major": "电力系统工程",
         "rank": "QS前100"
       }
     ],
