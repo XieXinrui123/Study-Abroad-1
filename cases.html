@@ -267,7 +267,7 @@ ul, ol { list-style: none; }
   .cases-latest-stats strong { font-size: 34px; }
   .cases-latest-link { padding-top: 9px; min-height: 40px; }
   .cases-page #cases { padding-top: 18px; }
-  .cases-page .stat-pill { flex-direction: column; align-items: center; gap: 5px; padding: 12px 4px; }
+  .cases-page .stat-pill { flex-direction: column; align-items: center; justify-content: flex-start; gap: 5px; padding: 12px 4px; }
   .cases-page .stat-number { font-size: 19px; }
   .cases-page .stat-label { font-size: 10px; }
 }
@@ -1184,6 +1184,7 @@ ul, ol { list-style: none; }
 @media (max-width: 768px) {
   .nav-links { display: none; }
   .stats-bar { grid-template-columns: repeat(3, 1fr); }
+  .stat-label > span { display: block; }
   .charts-grid { grid-template-columns: 1fr; }
   .filter-row { grid-template-columns: 1fr; }
   .cases-grid { grid-template-columns: 1fr; }
@@ -2271,8 +2272,8 @@ function renderStats(items) {
   ).length;
   $('statsBar').innerHTML = `
     <div class="stat-pill"><div class="stat-number">${items.length}</div><div class="stat-label">筛选后学生</div></div>
-    <div class="stat-pill"><div class="stat-number">${top50}</div><div class="stat-label">QS前50录取</div></div>
-    <div class="stat-pill"><div class="stat-number">${top100}</div><div class="stat-label">QS前100录取</div></div>
+    <div class="stat-pill"><div class="stat-number">${top50}</div><div class="stat-label">位学员获得<span>QS前五十录取</span></div></div>
+    <div class="stat-pill"><div class="stat-number">${top100}</div><div class="stat-label">位学员获得<span>QS前一百的录取</span></div></div>
   `;
 }
 
