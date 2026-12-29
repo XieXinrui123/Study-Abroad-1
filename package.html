@@ -196,97 +196,7 @@ ul { list-style: none; }
 .gift-cell strong { color: #17463b; font-size: var(--text-sm); line-height: 1.45; }
 .gift-cell small { display: block; width: 100%; margin-top: 1px; color: #6e7f78; font-size: 10px; line-height: 1.45; }
 
-/* ===== IELTS Training ===== */
-.ielts-section { background: #f4f8fd; overflow: hidden; }
-.ielts-shell { position: relative; }
-.ielts-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.65fr); gap: var(--space-12); align-items: end; margin-bottom: var(--space-8); padding: var(--space-10); overflow: hidden; background: #10284a; color: #fff; border-radius: var(--radius-xl); box-shadow: 0 18px 48px rgba(15,42,82,0.16); }
-.ielts-hero::after { content: ''; position: absolute; width: 260px; height: 260px; right: -90px; top: -130px; border: 52px solid rgba(255,255,255,0.055); border-radius: 50%; pointer-events: none; }
-.ielts-hero-copy { position: relative; z-index: 1; }
-.ielts-hero .section-kicker { color: #bcd4ff; background: rgba(255,255,255,0.1); }
-.ielts-hero .section-title { color: #fff; max-width: 620px; }
-.ielts-hero .section-desc { color: rgba(255,255,255,0.72); font-size: var(--text-lg); max-width: 620px; }
-.ielts-hero-stats { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgba(255,255,255,0.16); border-radius: var(--radius-lg); overflow: hidden; background: rgba(255,255,255,0.06); }
-.ielts-hero-stat { padding: var(--space-5) var(--space-3); text-align: center; }
-.ielts-hero-stat + .ielts-hero-stat { border-left: 1px solid rgba(255,255,255,0.14); }
-.ielts-hero-stat strong { display: block; color: #fff; font-size: var(--text-2xl); line-height: 1.2; }
-.ielts-hero-stat span { display: block; margin-top: var(--space-1); color: rgba(255,255,255,0.62); font-size: var(--text-xs); }
-.ielts-course-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
-.ielts-card { --ielts-tone: #2563eb; --ielts-soft: #eff6ff; position: relative; overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; min-width: 0; transition: transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out), border-color 0.22s; }
-.ielts-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: var(--ielts-tone); }
-.ielts-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--ielts-tone) 35%, var(--color-border)); }
-.ielts-card--listening { --ielts-tone: #0f9f8f; --ielts-soft: #eafaf7; }
-.ielts-card--writing { --ielts-tone: #e17916; --ielts-soft: #fff5e8; }
-.ielts-card--speaking { --ielts-tone: #7c5bc7; --ielts-soft: #f4f0ff; }
-.ielts-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-5); }
-.ielts-subject-mark { width: 42px; height: 42px; display: grid; place-items: center; flex-shrink: 0; color: var(--ielts-tone); background: var(--ielts-soft); border-radius: var(--radius-md); font-size: var(--text-lg); font-weight: 800; }
-.ielts-id { display: inline-flex; align-items: center; min-height: 24px; padding: 2px var(--space-2); border-radius: var(--radius-full); background: #eef2f7; color: var(--color-text-secondary); font-size: var(--text-xs); font-weight: 800; letter-spacing: 0.08em; }
-.ielts-subject { color: var(--ielts-tone); font-size: var(--text-sm); font-weight: 700; margin-bottom: var(--space-1); }
-.ielts-card h3 { min-height: 48px; font-size: var(--text-xl); line-height: 1.35; }
-.ielts-audience { min-height: 44px; margin-top: var(--space-2); color: var(--color-text-secondary); font-size: var(--text-sm); line-height: 1.6; }
-.ielts-score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-2); padding: var(--space-4); margin: var(--space-4) 0; border-radius: var(--radius-md); background: var(--ielts-soft); }
-.ielts-score-block:last-child { text-align: right; }
-.ielts-score-label { display: block; color: var(--color-text-secondary); font-size: var(--text-xs); margin-bottom: 2px; }
-.ielts-score-value { display: block; color: var(--color-text); font-size: var(--text-xl); font-weight: 800; line-height: 1.2; white-space: nowrap; }
-.ielts-score-arrow { color: var(--ielts-tone); font-size: var(--text-lg); font-weight: 800; }
-.ielts-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: var(--space-5); border-top: 1px solid var(--color-border-light); border-bottom: 1px solid var(--color-border-light); }
-.ielts-metric { padding: var(--space-3) 0; }
-.ielts-metric + .ielts-metric { padding-left: var(--space-4); border-left: 1px solid var(--color-border-light); }
-.ielts-metric-label { display: block; color: var(--color-text-tertiary); font-size: var(--text-xs); }
-.ielts-metric-value { display: block; color: var(--color-text); font-size: var(--text-md); font-weight: 700; }
-.ielts-bundle-panel { display: grid; grid-template-columns: minmax(220px, 0.75fr) minmax(0, 2fr); gap: var(--space-8); align-items: center; margin-top: var(--space-6); padding: var(--space-8); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); }
-.ielts-bundle-eyebrow { display: block; color: var(--color-accent-dark); font-size: var(--text-xs); font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: var(--space-2); }
-.ielts-bundle-intro h3 { font-size: var(--text-2xl); margin-bottom: var(--space-2); }
-.ielts-bundle-intro p { color: var(--color-text-secondary); font-size: var(--text-sm); line-height: 1.7; }
-.ielts-bundle-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
-.ielts-bundle { position: relative; padding: var(--space-4); text-align: left; background: #f8fafc; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
-.ielts-bundle--best { color: #fff; background: #1d4ed8; border-color: #1d4ed8; box-shadow: var(--shadow-primary); }
-.ielts-bundle-id { display: block; color: var(--color-text-tertiary); font-size: var(--text-xs); font-weight: 700; }
-.ielts-bundle--best .ielts-bundle-id { color: rgba(255,255,255,0.65); }
-.ielts-bundle-name { display: block; color: inherit; font-size: var(--text-sm); font-weight: 700; margin: var(--space-2) 0 var(--space-1); }
-.ielts-bundle-discount { display: block; color: var(--color-accent-dark); font-size: var(--text-2xl); font-weight: 800; line-height: 1.1; }
-.ielts-bundle--best .ielts-bundle-discount { color: #fff; }
-.ielts-best-tag { position: absolute; top: var(--space-3); right: var(--space-3); color: #fff; background: rgba(255,255,255,0.16); padding: 2px 7px; border-radius: var(--radius-full); font-size: 10px; font-weight: 700; }
-.ielts-trial { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto; align-items: center; gap: var(--space-5); margin-top: var(--space-4); padding: var(--space-5) var(--space-6); background: #fff8eb; color: var(--color-text); border: 1px solid #f6d899; border-radius: var(--radius-lg); }
-.ielts-trial-icon { width: 42px; height: 42px; display: grid; place-items: center; color: #fff; background: var(--color-accent); border-radius: var(--radius-md); font-size: var(--text-lg); font-weight: 800; }
-.ielts-trial .ielts-id { color: #9a5c00; background: #ffedc2; }
-.ielts-trial-copy h3 { display: inline; font-size: var(--text-lg); margin-right: var(--space-2); }
-.ielts-trial-copy .ielts-id { vertical-align: 2px; }
-.ielts-trial p { margin-top: 2px; color: var(--color-text-secondary); font-size: var(--text-sm); }
-.ielts-trial-meta { color: var(--color-text-secondary); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; }
-.ielts-trial-price-wrap { display: flex; align-items: center; gap: var(--space-3); white-space: nowrap; }
-.ielts-trial-sale-label { padding: 5px 9px; color: #fff; background: #dc2626; border-radius: var(--radius-full); font-size: 11px; font-weight: 800; letter-spacing: 0.04em; }
-.ielts-trial-prices { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; }
-.ielts-trial-original { color: var(--color-text-tertiary); font-size: var(--text-xs); font-weight: 600; text-decoration: line-through; }
-.ielts-trial-price { color: #b45309; font-size: 28px; font-weight: 850; letter-spacing: -0.03em; }
-.ielts-trial-btn { padding: var(--space-3) var(--space-5); background: var(--color-accent); color: #fff; border-radius: var(--radius-md); font-size: var(--text-sm); font-weight: 700; white-space: nowrap; box-shadow: 0 6px 16px rgba(217,119,6,0.2); transition: background 0.2s, transform 0.2s; }
-.ielts-trial-btn:hover { background: var(--color-accent-dark); transform: translateY(-1px); }
 
-/* IELTS simplified pricing: one hourly rate, subject-specific hours */
-.ielts-section { background: #f6f9fd; }
-.ielts-hero { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: var(--space-8); margin-bottom: var(--space-6); box-shadow: none; }
-.ielts-hero::after { display: none; }
-.ielts-hero .section-title { margin-bottom: var(--space-2); }
-.ielts-hero .section-desc { font-size: var(--text-md); }
-.ielts-hero-stats { display: block; min-width: 220px; border: 0; background: transparent; overflow: visible; }
-.ielts-unit-price { padding-left: var(--space-8); border-left: 1px solid rgba(255,255,255,0.2); text-align: right; }
-.ielts-unit-price span { display: block; color: rgba(255,255,255,0.62); font-size: var(--text-xs); }
-.ielts-unit-price strong { display: inline-block; margin-top: 2px; color: #fff; font-size: 34px; line-height: 1.1; }
-.ielts-unit-price small { color: rgba(255,255,255,0.62); font-size: var(--text-sm); font-weight: 600; }
-.ielts-card { padding: var(--space-5); border-radius: var(--radius-md); box-shadow: none; }
-.ielts-card::before, .ielts-card-head, .ielts-subject, .ielts-audience { display: none; }
-.ielts-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); border-color: var(--color-primary); }
-.ielts-card h3 { min-height: 0; margin: 0; font-size: var(--text-xl); }
-.ielts-score { margin: var(--space-5) 0 var(--space-3); background: #f7f9fc; }
-.ielts-score-arrow { color: var(--color-primary); }
-.ielts-metrics { margin-bottom: var(--space-4); }
-.ielts-bundle-panel { grid-template-columns: minmax(180px, 0.65fr) minmax(0, 2fr); gap: var(--space-6); padding: var(--space-5) var(--space-6); margin-top: var(--space-4); border-radius: var(--radius-md); box-shadow: none; }
-.ielts-bundle-eyebrow, .ielts-bundle-intro p, .ielts-bundle-id, .ielts-best-tag { display: none; }
-.ielts-bundle-intro h3 { margin: 0; font-size: var(--text-lg); }
-.ielts-bundle { padding: var(--space-3) var(--space-4); background: #f7f9fc; text-align: center; }
-.ielts-bundle--best { color: var(--color-text); background: var(--color-primary-light); border-color: #bfdbfe; box-shadow: none; }
-.ielts-bundle-name { margin: 0; color: var(--color-text-secondary); font-size: var(--text-xs); }
-.ielts-bundle-discount, .ielts-bundle--best .ielts-bundle-discount { margin-top: 2px; color: var(--color-primary-dark); font-size: var(--text-xl); }
-.ielts-trial { margin-top: var(--space-3); box-shadow: none; }
 
 
 /* ===== Free Section ===== */
@@ -393,33 +303,11 @@ ul { list-style: none; }
   .credential-prices { grid-column: 1 / -1; }
   .credential-price { flex: 1; min-width: 0; }
   .credential-btn { grid-column: 1 / -1; width: 100%; }
-  .ielts-hero { grid-template-columns: 1fr; gap: var(--space-6); padding: var(--space-6); }
-  .ielts-unit-price { padding: var(--space-5) 0 0; border-top: 1px solid rgba(255,255,255,0.2); border-left: 0; text-align: left; }
-  .ielts-hero .section-title { font-size: var(--text-3xl); }
-  .ielts-hero .section-desc { font-size: var(--text-md); }
-  .ielts-hero-stat { padding: var(--space-4) var(--space-2); }
-  .ielts-hero-stat strong { font-size: var(--text-xl); }
-  .ielts-course-grid { grid-template-columns: 1fr; }
-  .ielts-card { padding: var(--space-5); }
-  .ielts-card h3, .ielts-audience { min-height: 0; }
-  .ielts-bundle-panel { grid-template-columns: 1fr; padding: var(--space-5); }
-  .ielts-bundle-options { gap: var(--space-2); }
-  .ielts-bundle { padding: var(--space-3); }
-  .ielts-trial { grid-template-columns: auto 1fr; gap: var(--space-4); }
-  .ielts-trial-icon { grid-row: 1 / span 2; }
-  .ielts-trial-copy { grid-column: 2; }
-  .ielts-trial-meta { grid-column: 1 / -1; }
-  .ielts-trial-price-wrap { grid-column: 1; align-items: flex-end; }
-  .ielts-trial-prices { align-items: flex-start; }
-  .ielts-trial-btn { grid-column: 2; justify-self: end; }
 }
 @media (min-width: 769px) and (max-width: 1024px) {
   .guarantee-grid { grid-template-columns: repeat(2, 1fr); }
   .team-grid { grid-template-columns: repeat(2, 1fr); }
   .free-grid { grid-template-columns: 1fr; }
-  .ielts-hero { grid-template-columns: 1fr; gap: var(--space-6); }
-  .ielts-course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ielts-card h3, .ielts-audience { min-height: 0; }
 }
 
 /* ===== Package page compact rhythm ===== */
@@ -431,11 +319,9 @@ ul { list-style: none; }
 .package-page #plans { padding: 52px 0 44px; }
 .package-page .credential-section { padding: 44px 0 24px; background: #f6f9fd; }
 .package-page .credential-card { box-shadow: none; }
-.package-page .ielts-section { padding: 24px 0 56px; }
 .package-page .cta { padding: 56px 0; }
 
 @media (min-width: 560px) and (max-width: 768px) {
-  .package-page .ielts-course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 768px) {
@@ -445,7 +331,6 @@ ul { list-style: none; }
   .package-page .section-header { margin-bottom: var(--space-6); }
   .package-page #plans { padding: 40px 0 32px; }
   .package-page .credential-section { padding: 32px 0 18px; }
-  .package-page .ielts-section { padding: 18px 0 44px; }
   .package-page .cta { padding: 48px 0; }
 }
 
@@ -529,7 +414,7 @@ ul { list-style: none; }
   letter-spacing: -.3px;
 }
 .package-page #free { margin-top: 26px; }
-.package-page :is(#free, #plans, #faq, #ielts-training) { scroll-margin-top: 90px; }
+.package-page :is(#free, #plans, #faq) { scroll-margin-top: 90px; }
 #free .promo {
   padding: 26px;
   background: var(--color-surface);
@@ -578,9 +463,6 @@ ul { list-style: none; }
 .free-directory details[open] summary { border-bottom: 1px solid var(--color-border-light); margin-bottom: 4px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .package-page .guarantee-card, .package-page .team-card { border-radius: 12px; box-shadow: var(--package-card-shadow); }
-.package-page .ielts-trial .ielts-id { color: var(--color-primary); background: var(--color-primary-light); }
-.package-page .ielts-trial-price { color: var(--color-primary); }
-.package-page .ielts-trial-sale-label { background: var(--color-primary); }
 .package-page .qr-modal.show { overscroll-behavior: contain; }
 .package-page .qr-card { max-height: calc(100dvh - 40px); overflow-y: auto; }
 #plans .compare-table thead th:not(.featured):not(.research):not(.us-plan) { background: #f7f9fd; }
@@ -600,16 +482,15 @@ ul { list-style: none; }
 .package-page .compare-table .gift-row .gift-cell { background: #e9f1ff; color: var(--color-text); border-color: var(--color-border); }
 .package-page .compare-table .gift-row td { background: #f7f9fd; }
 .package-page .compare-table .gift-row:hover td { background: var(--color-primary-light); }
-.package-page :is(.stat-card, .credential-card, .ielts-card, .ielts-trial) {
+.package-page :is(.stat-card, .credential-card) {
   background: var(--color-surface);
   border-color: var(--color-border);
   border-radius: 12px;
   box-shadow: var(--package-card-shadow);
 }
 .package-page .stat-value { color: var(--color-primary); font-weight: 750; }
-.package-page :is(.credential-section, .ielts-section) { background: var(--color-bg); }
-.package-page :is(.ielts-hero, .cta) { background: var(--package-hero); }
-.package-page .ielts-card { --ielts-tone: var(--color-primary); --ielts-soft: var(--color-primary-light); }
+.package-page :is(.credential-section) { background: var(--color-bg); }
+.package-page :is(.cta) { background: var(--package-hero); }
 #faq .container { max-width: 920px; }
 #faq .section-header { margin-bottom: 20px; }
 #faqList {
@@ -665,12 +546,6 @@ ul { list-style: none; }
 }
 @media (max-width: 768px) {
   #plans .compare-wrap { margin-inline: 0; padding-inline: 0; }
-  .package-page .ielts-trial { grid-template-columns: minmax(0, 1fr) auto; }
-  .package-page .ielts-trial-icon { display: none; }
-  .package-page .ielts-trial-copy { grid-column: 1 / -1; }
-  .package-page .ielts-trial-meta { grid-column: 1 / -1; }
-  .package-page .ielts-trial-price-wrap { grid-column: 1; white-space: normal; flex-wrap: wrap; }
-  .package-page .ielts-trial-btn { grid-column: 2; min-height: 44px; padding-inline: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -698,7 +573,7 @@ ul { list-style: none; }
     <button class="nav-cta" onclick="openQr()">立即咨询</button>
   </div>
 </header>
-<script src="site-shell.js?v=partners-87"></script>
+<script src="site-shell.js?v=partners-88"></script>
 
 <main>
 
@@ -869,121 +744,7 @@ ul { list-style: none; }
   </div>
 </section>
 
-<!-- 6. IELTS Training -->
-<section class="section ielts-section" id="ielts-training">
-  <div class="container ielts-shell">
-    <div class="ielts-hero fade-in">
-      <div class="ielts-hero-copy">
-        <div class="section-kicker">IELTS Training</div>
-        <h2 class="section-title">雅思单科一对一培训</h2>
-        <p class="section-desc">统一课时价，不同科目只需比较目标分、课时与周期。</p>
-      </div>
-      <div class="ielts-hero-stats" aria-label="雅思课程概览">
-        <div class="ielts-unit-price"><span>统一课时价</span><strong>&yen;500</strong> <small>/ 小时</small></div>
-      </div>
-    </div>
 
-    <div class="ielts-course-grid">
-      <article class="ielts-card fade-in">
-        <div class="ielts-card-head">
-          <span class="ielts-subject-mark" aria-hidden="true">读</span>
-          <span class="ielts-id">P01</span>
-        </div>
-        <div class="ielts-subject">阅读专项</div>
-        <h3>阅读</h3>
-        <p class="ielts-audience">适合中低基础短期出分</p>
-        <div class="ielts-score">
-          <div class="ielts-score-block"><span class="ielts-score-label">入班基础</span><span class="ielts-score-value">4</span></div>
-          <span class="ielts-score-arrow">→</span>
-          <div class="ielts-score-block"><span class="ielts-score-label">目标分</span><span class="ielts-score-value">6–6.5</span></div>
-        </div>
-        <div class="ielts-metrics">
-          <div class="ielts-metric"><span class="ielts-metric-label">课程周期</span><span class="ielts-metric-value">2 周</span></div>
-          <div class="ielts-metric"><span class="ielts-metric-label">总课时</span><span class="ielts-metric-value">10h</span></div>
-        </div>
-      </article>
-
-      <article class="ielts-card ielts-card--listening fade-in">
-        <div class="ielts-card-head">
-          <span class="ielts-subject-mark" aria-hidden="true">听</span>
-          <span class="ielts-id">P02</span>
-        </div>
-        <div class="ielts-subject">听力专项</div>
-        <h3>听力</h3>
-        <p class="ielts-audience">适合中低基础短期出分</p>
-        <div class="ielts-score">
-          <div class="ielts-score-block"><span class="ielts-score-label">入班基础</span><span class="ielts-score-value">4</span></div>
-          <span class="ielts-score-arrow">→</span>
-          <div class="ielts-score-block"><span class="ielts-score-label">目标分</span><span class="ielts-score-value">6–6.5</span></div>
-        </div>
-        <div class="ielts-metrics">
-          <div class="ielts-metric"><span class="ielts-metric-label">课程周期</span><span class="ielts-metric-value">3 周</span></div>
-          <div class="ielts-metric"><span class="ielts-metric-label">总课时</span><span class="ielts-metric-value">15h</span></div>
-        </div>
-      </article>
-
-      <article class="ielts-card ielts-card--writing fade-in">
-        <div class="ielts-card-head">
-          <span class="ielts-subject-mark" aria-hidden="true">写</span>
-          <span class="ielts-id">P03</span>
-        </div>
-        <div class="ielts-subject">写作专项</div>
-        <h3>写作</h3>
-        <p class="ielts-audience">适合中低基础短期出分</p>
-        <div class="ielts-score">
-          <div class="ielts-score-block"><span class="ielts-score-label">入班基础</span><span class="ielts-score-value">4.5</span></div>
-          <span class="ielts-score-arrow">→</span>
-          <div class="ielts-score-block"><span class="ielts-score-label">目标分</span><span class="ielts-score-value">6</span></div>
-        </div>
-        <div class="ielts-metrics">
-          <div class="ielts-metric"><span class="ielts-metric-label">课程周期</span><span class="ielts-metric-value">2 周</span></div>
-          <div class="ielts-metric"><span class="ielts-metric-label">总课时</span><span class="ielts-metric-value">10h</span></div>
-        </div>
-      </article>
-
-      <article class="ielts-card ielts-card--speaking fade-in">
-        <div class="ielts-card-head">
-          <span class="ielts-subject-mark" aria-hidden="true">说</span>
-          <span class="ielts-id">P04</span>
-        </div>
-        <div class="ielts-subject">口语专项</div>
-        <h3>口语</h3>
-        <p class="ielts-audience">适合中低基础短期出分</p>
-        <div class="ielts-score">
-          <div class="ielts-score-block"><span class="ielts-score-label">入班基础</span><span class="ielts-score-value">4.5</span></div>
-          <span class="ielts-score-arrow">→</span>
-          <div class="ielts-score-block"><span class="ielts-score-label">目标分</span><span class="ielts-score-value">6</span></div>
-        </div>
-        <div class="ielts-metrics">
-          <div class="ielts-metric"><span class="ielts-metric-label">课程周期</span><span class="ielts-metric-value">3 周</span></div>
-          <div class="ielts-metric"><span class="ielts-metric-label">总课时</span><span class="ielts-metric-value">15h</span></div>
-        </div>
-      </article>
-    </div>
-
-    <div class="ielts-bundle-panel fade-in">
-      <div class="ielts-bundle-intro">
-        <h3>多科组合优惠</h3>
-      </div>
-      <div class="ielts-bundle-options">
-        <div class="ielts-bundle"><span class="ielts-bundle-id">P05</span><span class="ielts-bundle-name">双科</span><span class="ielts-bundle-discount">95 折</span></div>
-        <div class="ielts-bundle"><span class="ielts-bundle-id">P06</span><span class="ielts-bundle-name">三科</span><span class="ielts-bundle-discount">9 折</span></div>
-        <div class="ielts-bundle ielts-bundle--best"><span class="ielts-best-tag">最优优惠</span><span class="ielts-bundle-id">P07</span><span class="ielts-bundle-name">四科</span><span class="ielts-bundle-discount">88 折</span></div>
-      </div>
-    </div>
-
-    <div class="ielts-trial fade-in">
-      <span class="ielts-trial-icon" aria-hidden="true">试</span>
-      <div class="ielts-trial-copy"><h3>雅思试听课</h3><p>先体验授课方式，再选择适合自己的单科或组合套餐。</p></div>
-      <span class="ielts-trial-meta">0.5h / 次</span>
-      <div class="ielts-trial-price-wrap" aria-label="试听课原价199元每次，活动价99元每次">
-        <span class="ielts-trial-sale-label">活动价</span>
-        <span class="ielts-trial-prices"><span class="ielts-trial-original">原价 &yen;199 / 次</span><strong class="ielts-trial-price">&yen;99 / 次</strong></span>
-      </div>
-      <button class="ielts-trial-btn" onclick="openQr()">预约试听</button>
-    </div>
-  </div>
-</section>
 
 
 <!-- 7. Process Timeline -->
