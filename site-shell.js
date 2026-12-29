@@ -7,7 +7,7 @@
     ['留学服务', 'package.html'],
     ['职业发展', 'career.html'],
     ['案例库', 'cases.html'],
-    ['关于我们', 'about.html']
+    ['合作伙伴', 'partners.html']
   ];
   const toolItems = [
     ['背景评估', 'evaluator.html'],
@@ -262,13 +262,13 @@
               <a href="package.html">留学申请</a>
               <a href="package.html#ielts-training">语言培训</a>
               <a href="career.html">职业发展</a>
-              <a href="about.html#what-we-do">考公考编</a>
+              <a href="index.html#contact">考公考编</a>
             </nav>
           </div>
           <div>
             <h2 class="site-footer-title">快速链接</h2>
             <nav class="site-footer-links site-footer-links--quick" aria-label="快速链接">
-              <a href="about.html">关于我们</a>
+              <a href="partners.html">合作伙伴</a>
               <a href="cases.html">真实案例</a>
               <a href="evaluator.html">背景评估</a>
               <a href="#contact">联系我们</a>
