@@ -1,5 +1,50 @@
 [
   {
+    "id": 609,
+    "student_school": "吉林外国语学院",
+    "student_major": "数字媒体技术",
+    "gpa": "82",
+    "language_score": "未填写",
+    "country": "英国",
+    "degree": "硕士",
+    "result": "QS前100",
+    "offers": [
+      {
+        "school": "谢菲尔德大学",
+        "major": "人工智能",
+        "rank": "QS前100"
+      }
+    ],
+    "entry_year": 2027,
+    "tier": "双非",
+    "note": ""
+  },
+  {
+    "id": 608,
+    "student_school": "成都锦城学院",
+    "student_major": "计算机",
+    "gpa": "88",
+    "language_score": "未填写",
+    "country": "澳大利亚",
+    "degree": "硕士",
+    "result": "QS前50",
+    "offers": [
+      {
+        "school": "新南威尔士大学",
+        "major": "计算机",
+        "rank": "QS前50"
+      },
+      {
+        "school": "昆士兰大学",
+        "major": "计算机",
+        "rank": "QS前50"
+      }
+    ],
+    "entry_year": 2027,
+    "tier": "双非",
+    "note": ""
+  },
+  {
     "id": 607,
     "student_school": "四川师范大学",
     "student_major": "国际经贸",
@@ -302,6 +347,11 @@
       {
         "school": "爱丁堡大学",
         "major": "人工智能",
+        "rank": "QS前50"
+      },
+      {
+        "school": "克兰菲尔德-KCL",
+        "major": "机械工程",
         "rank": "QS前50"
       }
     ],
