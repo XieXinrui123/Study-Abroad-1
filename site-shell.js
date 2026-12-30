@@ -5,6 +5,7 @@
   const navItems = [
     ['首页', 'index.html'],
     ['留学服务', 'package.html'],
+    ['语言培训', 'language.html'],
     ['职业发展', 'career.html'],
     ['案例库', 'cases.html'],
     ['合作伙伴', 'partners.html']
@@ -260,7 +261,7 @@
             <h2 class="site-footer-title">业务方向</h2>
             <nav class="site-footer-links" aria-label="业务方向">
               <a href="package.html">留学申请</a>
-              <a href="#contact">语言培训</a>
+              <a href="language.html">语言培训</a>
               <a href="career.html">职业发展</a>
               <a href="index.html#contact">考公考编</a>
             </nav>
